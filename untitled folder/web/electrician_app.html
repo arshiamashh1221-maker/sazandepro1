@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="اپلیکیشن برقکار ساختمانی - سازنده‌پرو">
+<meta name="theme-color" content="#ff9e00">
+<title>برقکار ساختمانی | اپلیکیشن برقکاران</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+:root {
+  --primary: #ff9e00;
+  --primary-light: #ffb74d;
+  --primary-dark: #e68a00;
+  --secondary: #3a86ff;
+  --success: #38b000;
+  --danger: #ff4d6d;
+  --warning: #ffd166;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --light-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--light);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* ===== HEADER ===== */
+.electrician-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.electrician-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.electrician-avatar {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.electrician-details h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.electrician-details .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: var(--light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===== ELECTRICAL PLANS ===== */
+.plans-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.plans-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: pointer;
+  text-align: center;
+}
+
+.plan-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.plan-icon {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.plan-card h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.plan-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.view-plan-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 15px;
+}
+
+.view-plan-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== PROGRESS SECTION ===== */
+.progress-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.progress-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.progress-info h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.progress-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.progress-bar-container {
+  width: 100px;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-percentage {
+  font-weight: 600;
+  color: var(--primary);
+  min-width: 40px;
+  text-align: left;
+}
+
+.update-progress-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.update-progress-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== ISSUE REPORTING ===== */
+.issues-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.issues-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.issue-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--light);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.issue-type-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.issue-type-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px;
+  background: var(--light);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.issue-type-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.issue-type-btn:hover:not(.active) {
+  border-color: var(--primary);
+}
+
+.submit-issue-btn {
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-issue-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== MATERIAL REQUEST ===== */
+.materials-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.materials-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.materials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.material-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.material-info h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.material-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.material-quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quantity-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.quantity-input {
+  width: 50px;
+  text-align: center;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.request-materials-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.request-materials-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== TECHNICAL INFO ===== */
+.technical-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.technical-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.technical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+@media (max-width: 480px) {
+  .technical-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.technical-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.technical-card:hover {
+  border-color: var(--primary);
+}
+
+.technical-card i {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.technical-card h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.technical-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="electrician-header">
+    <div class="electrician-info">
+      <div class="electrician-avatar">حا</div>
+      <div class="electrician-details">
+        <h2>حسن احمدی</h2>
+        <span class="badge">برقکار ساختمانی</span>
+      </div>
+    </div>
+    <button class="back-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-arrow-left"></i>
+      بازگشت به پنل اصلی
+    </button>
+  </div>
+
+  <!-- Electrical Plans -->
+  <section class="plans-section">
+    <h3><i class="fas fa-bolt"></i> نقشه‌های برق</h3>
+    
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-icon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <h4>نقشه طبقه اول</h4>
+        <p>تاسیسات برق اصلی</p>
+        <button class="view-plan-btn">مشاهده نقشه</button>
+      </div>
+      
+      <div class="plan-card">
+        <div class="plan-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <h4>نقشه طبقه دوم</h4>
+        <p>سیم‌کشی و روشنایی</p>
+        <button class="view-plan-btn">مشاهده نقشه</button>
+      </div>
+      
+      <div class="plan-card">
+        <div class="plan-icon">
+          <i class="fas fa-solar-panel"></i>
+        </div>
+        <h4>سیستم برق اضطراری</h4>
+        <p>ژنراتور و UPS</p>
+        <button class="view-plan-btn">مشاهده نقشه</button>
+      </div>
+      
+      <div class="plan-card">
+        <div class="plan-icon">
+          <i class="fas fa-video"></i>
+        </div>
+        <h4>سیستم دوربین</h4>
+        <p>نقشه دوربین‌های مداربسته</p>
+        <button class="view-plan-btn">مشاهده نقشه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress Tracking -->
+  <section class="progress-section">
+    <h3><i class="fas fa-chart-line"></i> پیگیری پیشرفت</h3>
+    
+    <div class="progress-bars">
+      <div class="progress-item">
+        <div class="progress-info">
+          <h4>سیم‌کشی طبقه اول</h4>
+          <p>کابل‌کشی و نصب جعبه‌ها</p>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" style="width: 85%"></div>
+        </div>
+        <span class="progress-percentage">۸۵٪</span>
+      </div>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <h4>نصب کلید و پریز</h4>
+          <p>طبقه دوم و سوم</p>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" style="width: 60%"></div>
+        </div>
+        <span class="progress-percentage">۶۰٪</span>
+      </div>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <h4>سیستم روشنایی</h4>
+          <p>نصب چراغ‌ها و لامپ‌ها</p>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" style="width: 40%"></div>
+        </div>
+        <span class="progress-percentage">۴۰٪</span>
+      </div>
+    </div>
+    
+    <button class="update-progress-btn" id="updateProgressBtn">
+      <i class="fas fa-sync-alt"></i>
+      بروزرسانی پیشرفت
+    </button>
+  </section>
+
+  <!-- Issue Reporting -->
+  <section class="issues-section">
+    <h3><i class="fas fa-exclamation-triangle"></i> گزارش مشکلات</h3>
+    
+    <form class="issue-form" id="issueForm">
+      <div class="form-group">
+        <label>نوع مشکل</label>
+        <div class="issue-type-buttons">
+          <button type="button" class="issue-type-btn active" data-type="technical">فنی</button>
+          <button type="button" class="issue-type-btn" data-type="safety">ایمنی</button>
+          <button type="button" class="issue-type-btn" data-type="material">مصالح</button>
+          <button type="button" class="issue-type-btn" data-type="other">سایر</button>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="issueLocation">محل مشکل</label>
+        <select id="issueLocation">
+          <option value="floor1">طبقه اول</option>
+          <option value="floor2">طبقه دوم</option>
+          <option value="floor3">طبقه سوم</option>
+          <option value="basement">زیرزمین</option>
+          <option value="roof">پشت بام</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="issueDescription">شرح مشکل</label>
+        <textarea id="issueDescription" placeholder="مشکل را به طور کامل شرح دهید..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="urgencyLevel">درجه فوریت</label>
+        <select id="urgencyLevel">
+          <option value="low">کم</option>
+          <option value="medium">متوسط</option>
+          <option value="high" selected>زیاد</option>
+          <option value="critical">بحرانی</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="submit-issue-btn">
+        <i class="fas fa-paper-plane"></i>
+        ارسال گزارش مشکل
+      </button>
+    </form>
+  </section>
+
+  <!-- Material Request -->
+  <section class="materials-section">
+    <h3><i class="fas fa-tools"></i> درخواست مصالح</h3>
+    
+    <div class="materials-list">
+      <div class="material-item">
+        <div class="material-info">
+          <h4>سیم مسی ۲.۵</h4>
+          <p>برای سیم‌کشی روشنایی</p>
+        </div>
+        <div class="material-quantity">
+          <button class="quantity-btn decrease" data-material="wire">−</button>
+          <input type="number" class="quantity-input" value="10" min="0" data-material="wire">
+          <button class="quantity-btn increase" data-material="wire">+</button>
+          <span>حلقه</span>
+        </div>
+      </div>
+      
+      <div class="material-item">
+        <div class="material-info">
+          <h4>لوله برق</h4>
+          <p>لوله PVC سایز ۲۰</p>
+        </div>
+        <div class="material-quantity">
+          <button class="quantity-btn decrease" data-material="pipe">−</button>
+          <input type="number" class="quantity-input" value="50" min="0" data-material="pipe">
+          <button class="quantity-btn increase" data-material="pipe">+</button>
+          <span>متر</span>
+        </div>
+      </div>
+      
+      <div class="material-item">
+        <div class="material-info">
+          <h4>کلید و پریز</h4>
+          <p>دوپل و تک پل</p>
+        </div>
+        <div class="material-quantity">
+          <button class="quantity-btn decrease" data-material="switch">−</button>
+          <input type="number" class="quantity-input" value="30" min="0" data-material="switch">
+          <button class="quantity-btn increase" data-material="switch">+</button>
+          <span>عدد</span>
+        </div>
+      </div>
+    </div>
+    
+    <button class="request-materials-btn" id="requestMaterialsBtn">
+      <i class="fas fa-shopping-cart"></i>
+      ارسال درخواست مصالح
+    </button>
+  </section>
+
+  <!-- Technical Information -->
+  <section class="technical-section">
+    <h3><i class="fas fa-book"></i> اطلاعات فنی</h3>
+    
+    <div class="technical-grid">
+      <div class="technical-card">
+        <i class="fas fa-file-alt"></i>
+        <h4>مشخصات فنی</h4>
+        <p>جداول آمپر و ولتاژ</p>
+      </div>
+      
+      <div class="technical-card">
+        <i class="fas fa-shield-alt"></i>
+        <h4>دستورالعمل ایمنی</h4>
+        <p>نکات ایمنی برقکاری</p>
+      </div>
+      
+      <div class="technical-card">
+        <i class="fas fa-phone-alt"></i>
+        <h4>تماس اضطراری</h4>
+        <p>شماره‌های ضروری</p>
+      </div>
+      
+      <div class="technical-card">
+        <i class="fas fa-calendar-alt"></i>
+        <h4>برنامه زمان‌بندی</h4>
+        <p>تایم‌لاین پروژه</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// Electrician App JavaScript
+
+// Issue type buttons
+document.querySelectorAll('.issue-type-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.issue-type-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Material quantity controls
+document.querySelectorAll('.quantity-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const material = this.dataset.material;
+    const input = document.querySelector(`.quantity-input[data-material="${material}"]`);
+    let value = parseInt(input.value);
+    
+    if (this.classList.contains('increase')) {
+      value++;
+    } else if (this.classList.contains('decrease') && value > 0) {
+      value--;
+    }
+    
+    input.value = value;
+  });
+});
+
+// Update progress
+document.getElementById('updateProgressBtn').addEventListener('click', function() {
+  const newProgress = prompt('درصد پیشرفت جدید را وارد کنید (۰ تا ۱۰۰):', '85');
+  if (newProgress && !isNaN(newProgress) && newProgress >= 0 && newProgress <= 100) {
+    const progressBar = document.querySelector('.progress-bar');
+    const progressPercentage = document.querySelector('.progress-percentage');
+    
+    progressBar.style.width = `${newProgress}%`;
+    progressPercentage.textContent = `${newProgress}٪`;
+    
+    // Save to localStorage
+    const progressData = {
+      wiringProgress: newProgress,
+      date: new Date().toLocaleDateString('fa-IR')
+    };
+    localStorage.setItem('electricalProgress', JSON.stringify(progressData));
+    
+    alert('پیشرفت با موفقیت بروزرسانی شد.');
+  }
+});
+
+// Submit issue report
+document.getElementById('issueForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const issueType = document.querySelector('.issue-type-btn.active').dataset.type;
+  const location = document.getElementById('issueLocation').value;
+  const description = document.getElementById('issueDescription').value;
+  const urgency = document.getElementById('urgencyLevel').value;
+  
+  const issue = {
+    type: issueType,
+    location,
+    description,
+    urgency,
+    date: new Date().toLocaleDateString('fa-IR'),
+    time: new Date().toLocaleTimeString('fa-IR'),
+    timestamp: new Date().toISOString()
+  };
+  
+  // Save to localStorage
+  const issues = JSON.parse(localStorage.getItem('electricalIssues')) || [];
+  issues.push(issue);
+  localStorage.setItem('electricalIssues', JSON.stringify(issues));
+  
+  // Clear form
+  document.getElementById('issueDescription').value = '';
+  
+  alert('گزارش مشکل با موفقیت ارسال شد.');
+  
+  // Simulate sending to main app
+  console.log('Issue sent to main app:', issue);
+});
+
+// Request materials
+document.getElementById('requestMaterialsBtn').addEventListener('click', function() {
+  const materials = [];
+  
+  document.querySelectorAll('.material-item').forEach(item => {
+    const name = item.querySelector('h4').textContent;
+    const quantity = item.querySelector('.quantity-input').value;
+    
+    if (parseInt(quantity) > 0) {
+      materials.push({
+        name,
+        quantity: parseInt(quantity)
+      });
+    }
+  });
+  
+  if (materials.length === 0) {
+    alert('لطفاً حداقل یک ماده را انتخاب کنید.');
+    return;
+  }
+  
+  const request = {
+    materials,
+    date: new Date().toLocaleDateString('fa-IR'),
+    timestamp: new Date().toISOString()
+  };
+  
+  // Save to localStorage
+  localStorage.setItem('materialRequest', JSON.stringify(request));
+  
+  alert('درخواست مصالح با موفقیت ارسال شد.');
+  
+  // Simulate sending to main app
+  console.log('Material request sent to main app:', request);
+});
+
+// View plan
+document.querySelectorAll('.view-plan-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const planTitle = this.closest('.plan-card').querySelector('h4').textContent;
+    alert(`نقشه ${planTitle} در حال بارگیری...\n\n(در نسخه واقعی، فایل PDF نقشه نمایش داده می‌شود)`);
+  });
+});
+
+// Load saved data
+window.addEventListener('load', function() {
+  // Load progress
+  const savedProgress = JSON.parse(localStorage.getItem('electricalProgress'));
+  if (savedProgress) {
+    const progressBar = document.querySelector('.progress-bar');
+    const progressPercentage = document.querySelector('.progress-percentage');
+    
+    progressBar.style.width = `${savedProgress.wiringProgress}%`;
+    progressPercentage.textContent = `${savedProgress.wiringProgress}٪`;
+  }
+});
+</script>
+</body>
+</html>

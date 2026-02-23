@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="پنل مدیریت هوشمند پروژه‌های ساختمانی - سازنده‌پرو">
+<meta name="theme-color" content="#3a86ff">
+<title>سازنده‌پرو | پنل مدیریت هوشمند ساختمان</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+<div class="auth-shell" id="authShell">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-brand-icon">
+        <i class="fas fa-hard-hat"></i>
+      </div>
+      <h2>ورود به سازنده‌پرو</h2>
+      <p>ثبت‌نام کنید یا با حساب قبلی وارد شوید</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="showLoginTab" type="button">ورود</button>
+      <button class="auth-tab" id="showRegisterTab" type="button">ثبت‌نام</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label for="loginEmail">ایمیل</label>
+        <input type="text" id="loginEmail" required placeholder="example@mail.com">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">رمز عبور</label>
+        <input type="password" id="loginPassword" required minlength="6" placeholder="حداقل ۶ کاراکتر">
+      </div>
+      <button type="submit" class="submit-btn">ورود</button>
+    </form>
+
+    <form id="registerForm" class="auth-form" style="display:none;">
+      <div class="form-group">
+        <label for="registerName">نام و نام خانوادگی</label>
+        <input type="text" id="registerName" required minlength="3" placeholder="مثال: علی محمدی">
+      </div>
+      <div class="form-group">
+        <label for="registerEmail">ایمیل</label>
+        <input type="email" id="registerEmail" required placeholder="example@mail.com">
+      </div>
+      <div class="form-group">
+        <label for="registerWorkerCode">کد نیروی شما (کد ملی/شناسه)</label>
+        <input type="text" id="registerWorkerCode" required minlength="4" placeholder="مثال: 1234567890">
+      </div>
+      <div class="form-group">
+        <label for="registerWorkerType">نوع نیرو</label>
+        <select id="registerWorkerType" required>
+          <option value="builder">سازنده</option>
+          <option value="worker">کارگر ساده</option>
+          <option value="specialist">آرماتوربند</option>
+          <option value="supervisor">سرپرست</option>
+          <option value="electrician">برقکار</option>
+          <option value="plumber">تاسیسات مکانیک</option>
+        </select>
+      </div>
+      <div class="form-group" id="builderInviteGroup">
+        <label for="registerBuilderInviteCode">کد سازنده</label>
+        <input type="text" id="registerBuilderInviteCode" minlength="8" placeholder="مثال: BLD-A1B2C3">
+      </div>
+      <div class="form-group">
+        <label for="registerPassword">رمز عبور</label>
+        <input type="password" id="registerPassword" required minlength="6" placeholder="حداقل ۶ کاراکتر">
+      </div>
+      <div class="form-group">
+        <label for="registerConfirmPassword">تکرار رمز عبور</label>
+        <input type="password" id="registerConfirmPassword" required minlength="6" placeholder="تکرار رمز عبور">
+      </div>
+      <button type="submit" class="submit-btn">ساخت حساب</button>
+    </form>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell" style="display:none;">
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header-left">
+    <div class="logo">
+      <i class="fas fa-hard-hat"></i>
+    </div>
+    <div class="header-text">
+      <h1 id="headerTitle">سازنده‌پرو</h1>
+      <p id="headerSubtitle">پنل مدیریت هوشمند ساختمان</p>
+    </div>
+  </div>
+  
+  <div class="header-actions">
+    <div class="user-chip" id="userChip">
+      <i class="fas fa-user-circle"></i>
+      <span id="currentUserName">کاربر</span>
+    </div>
+    <button class="notification-btn" id="notificationBtn">
+      <i class="fas fa-bell"></i>
+      <span class="notification-badge" id="notificationCount">۳</span>
+    </button>
+    
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-sun sun-icon"></i>
+      <div class="toggle-switch"></div>
+      <i class="fas fa-moon moon-icon"></i>
+    </button>
+
+    <button class="logout-btn" id="logoutBtn" type="button">
+      <i class="fas fa-sign-out-alt"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Icon Menu -->
+<section class="icon-menu">
+  <div class="icon-item active" data-section="progressSection">
+    <i class="fas fa-tasks"></i>
+    <span>پیشرفت پروژه</span>
+  </div>
+  <div class="icon-item" data-section="dailyReportSection">
+    <i class="fas fa-calendar-day"></i>
+    <span>گزارش روزانه</span>
+  </div>
+  <div class="icon-item" data-section="workforceSection">
+    <i class="fas fa-users"></i>
+    <span>نیروها</span>
+    <span class="icon-badge" id="workforceBadge">۳</span>
+  </div>
+  <div class="icon-item" data-section="materialsSection">
+    <i class="fas fa-cubes"></i>
+    <span>مصالح</span>
+  </div>
+  <div class="icon-item" data-section="costsSection">
+    <i class="fas fa-calculator"></i>
+    <span>هزینه‌ها</span>
+  </div>
+  <div class="icon-item" data-section="newsSection">
+    <i class="fas fa-newspaper"></i>
+    <span>اخبار</span>
+    <span class="icon-badge" id="newsBadge">۵</span>
+  </div>
+  <div class="icon-item" data-section="calculationsSection">
+    <i class="fas fa-calculator"></i>
+    <span>محاسبات</span>
+  </div>
+  <div class="icon-item" data-section="aiChatSection">
+    <i class="fas fa-robot"></i>
+    <span>دستیار هوشمند</span>
+  </div>
+  <div class="icon-item" data-section="adminSection" id="adminIconItem" style="display:none;">
+    <i class="fas fa-user-shield"></i>
+    <span>مدیریت</span>
+  </div>
+</section>
+
+<!-- Main Content -->
+<div class="container">
+  <!-- Progress Section -->
+  <section id="progressSection" class="content-section active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">پیشرفت پروژه</div>
+          <div class="card-subtitle">پروژه ساختمان مسکونی بلند - فاز ۱</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="progressEditBtn">
+            <i class="fas fa-edit"></i>
+          </button>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-circle-wrapper">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" class="progress-circle-bg"></circle>
+            <circle cx="100" cy="100" r="90" class="progress-circle-fill" id="progressFill"></circle>
+          </svg>
+          <div class="progress-value" id="progressValue">۶۲٪</div>
+        </div>
+        <div class="progress-label" id="progressStatus">اسکلت و سقف در حال اجرا</div>
+        
+        <div class="progress-input" id="progressInput" style="display: none;">
+          <input type="number" id="progressInputField" min="0" max="100" value="62">
+          <span>٪</span>
+          <button id="progressSaveBtn">ذخیره</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Report Section -->
+  <section id="dailyReportSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">گزارش روزانه</div>
+          <div class="card-subtitle">ثبت وضعیت امروز پروژه</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="reportHistoryBtn">
+            <i class="fas fa-history"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="daily-report">
+        <form class="report-form" id="dailyReportForm">
+          <div class="form-group">
+            <label for="reportDate">تاریخ گزارش</label>
+            <input type="date" id="reportDate" required>
+          </div>
+          
+          <div class="workforce-selection">
+            <h4>نیروهای حاضر امروز</h4>
+            <div class="worker-checkbox-group" id="workforceCheckboxes">
+              <!-- Workers will be added dynamically -->
+            </div>
+            
+            <div class="form-group">
+              <label for="presentWorkersCount">تعداد کل نیروهای حاضر</label>
+              <input type="number" id="presentWorkersCount" min="0" max="50" required readonly>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="workDescription">شرح کارهای انجام شده</label>
+            <textarea id="workDescription" placeholder="کارهای انجام شده امروز را شرح دهید..." required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>مشکلات و موانع</label>
+            <div class="issues-checklist">
+              <div class="issue-item">
+                <input type="checkbox" id="issueWeather" value="آب و هوای نامناسب">
+                <label for="issueWeather">آب و هوای نامناسب</label>
+              </div>
+              <div class="issue-item">
+                <input type="checkbox" id="issueMaterials" value="کمبود مصالح">
+                <label for="issueMaterials">کمبود مصالح</label>
+              </div>
+              <div class="issue-item">
+                <input type="checkbox" id="issueEquipment" value="مشکل تجهیزات">
+                <label for="issueEquipment">مشکل تجهیزات</label>
+              </div>
+              <div class="issue-item">
+                <input type="checkbox" id="issueWorkers" value="غیبت نیروها">
+                <label for="issueWorkers">غیبت نیروها</label>
+              </div>
+            </div>
+            <textarea id="issuesDetails" placeholder="توضیحات بیشتر درباره مشکلات..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i>
+            ثبت گزارش روزانه
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workforce Section -->
+  <section id="workforceSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">وضعیت نیروها</div>
+          <div class="card-subtitle">امروز - سه‌شنبه ۱۴۰۳/۰۴/۱۵</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="addWorkerModalBtn">
+            <i class="fas fa-user-plus"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="workforce-list" id="workforceList">
+        <!-- Workers will be added dynamically -->
+      </div>
+
+      <div class="worker-access-buttons" aria-label="دسترسی سریع اپ‌ها">
+        <a href="worker_app.html" target="_blank" rel="noopener noreferrer" class="worker-access-btn">
+          <i class="fas fa-hard-hat"></i>
+          اپ کارگران
+        </a>
+        <a href="electrician_app.html" target="_blank" rel="noopener noreferrer" class="worker-access-btn">
+          <i class="fas fa-bolt"></i>
+          اپ برقکاران
+        </a>
+        <a href="supervisor_app.html" target="_blank" rel="noopener noreferrer" class="worker-access-btn">
+          <i class="fas fa-user-tie"></i>
+          اپ سرپرستان
+        </a>
+      </div>
+
+      <div class="builder-invite-card" id="builderInviteCard" style="display:none;">
+        <h4>کد سازنده شما</h4>
+        <p>این کد را به نیروها بدهید یا لینک دعوت/QR را ارسال کنید.</p>
+        <div class="builder-code-row">
+          <code id="builderCodeValue">-</code>
+          <button class="icon-btn" id="copyBuilderCodeBtn" type="button" title="کپی کد">
+            <i class="fas fa-copy"></i>
+          </button>
+        </div>
+        <div class="builder-invite-actions">
+          <button class="submit-btn" id="copyBuilderInviteLinkBtn" type="button">
+            <i class="fas fa-link"></i>
+            کپی لینک دعوت
+          </button>
+        </div>
+        <div class="builder-qr-wrap">
+          <img id="builderInviteQrImage" alt="Builder Invite QR">
+        </div>
+      </div>
+      
+      <div class="add-worker-form" id="addWorkerForm" style="display: none;">
+        <h4>اضافه کردن نیروی جدید</h4>
+        <form id="newWorkerForm">
+          <div class="form-group">
+            <label for="newWorkerName">نام و نام خانوادگی</label>
+            <input type="text" id="newWorkerName" required placeholder="مثال: علی محمدی">
+          </div>
+          <div class="form-group">
+            <label for="newWorkerType">نوع نیرو</label>
+            <select id="newWorkerType" required>
+              <option value="worker">کارگر ساده</option>
+              <option value="specialist">آرماتوربند</option>
+              <option value="supervisor">سرپرست کارگاه</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newWorkerDescription">توضیحات</label>
+            <textarea id="newWorkerDescription" placeholder="توضیحات درباره نیرو..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-plus"></i>
+            اضافه کردن نیرو
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials Section -->
+  <section id="materialsSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">مصرف مصالح (ماه جاری)</div>
+          <div class="card-subtitle">مقادیر واقعی بر اساس خریدها</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="updateMaterialsBtn">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-bars" id="materialsChart">
+          <!-- Chart bars will be generated dynamically -->
+        </div>
+      </div>
+      
+      <div class="chart-controls">
+        <button id="prevMonthBtn">ماه قبل</button>
+        <button id="currentMonthBtn" class="active">ماه جاری</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Costs Section -->
+  <section id="costsSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">برآورد هزینه</div>
+          <div class="card-subtitle">تا پایان فاز اول پروژه</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="addCostBtn">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="cost-management">
+        <div class="cost-summary" id="costSummary">
+          <!-- Costs will be added dynamically -->
+        </div>
+        
+        <div class="cost-table" id="costTableContainer" style="display: none;">
+          <h4>جدول هزینه‌ها</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>عنوان هزینه</th>
+                <th>مبلغ (میلیون تومان)</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody">
+              <!-- Cost rows will be added dynamically -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2"><strong>جمع کل</strong></td>
+                <td id="totalCostAmount">۰</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        
+        <div class="add-cost-form" id="addCostForm" style="display: none;">
+          <h4>اضافه کردن هزینه جدید</h4>
+          <form id="newCostForm">
+            <div class="form-group">
+              <label for="newCostTitle">عنوان هزینه</label>
+              <input type="text" id="newCostTitle" required placeholder="مثال: خرید میلگرد">
+            </div>
+            <div class="form-group">
+              <label for="newCostAmount">مبلغ (میلیون تومان)</label>
+              <input type="number" id="newCostAmount" step="0.1" min="0" required placeholder="مثال: ۱۵۰">
+            </div>
+            <div class="form-group">
+              <label for="newCostCategory">دسته‌بندی</label>
+              <select id="newCostCategory" required>
+                <option value="materials">مصالح</option>
+                <option value="wages">دستمزد</option>
+                <option value="equipment">تجهیزات</option>
+                <option value="other">سایر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newCostDescription">توضیحات</label>
+              <textarea id="newCostDescription" placeholder="توضیحات درباره هزینه..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-plus"></i>
+              اضافه کردن هزینه
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section id="newsSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">اخبار و اعلانات</div>
+          <div class="card-subtitle">آخرین به‌روزرسانی‌ها</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="addNewsBtn">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="news-tabs">
+        <div class="news-tab active" data-category="project">پروژه</div>
+        <div class="news-tab" data-category="general">کلی</div>
+        <div class="news-tab" data-category="national">کشوری</div>
+      </div>
+      
+      <div class="news-category active" id="newsProject">
+        <div class="news-list" id="newsListProject">
+          <!-- Project news will be added dynamically -->
+        </div>
+      </div>
+      
+      <div class="news-category" id="newsGeneral">
+        <div class="news-list" id="newsListGeneral">
+          <!-- General news will be added dynamically -->
+        </div>
+      </div>
+      
+      <div class="news-category" id="newsNational">
+        <div class="news-list" id="newsListNational">
+          <!-- National news will be added dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculations Section -->
+  <section id="calculationsSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">محاسبات مصالح</div>
+          <div class="card-subtitle">محاسبه مصالح ساختمانی مورد نیاز</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="saveCalculationsBtn">
+            <i class="fas fa-save"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="calculations-container">
+        <!-- Concrete Calculation -->
+        <div class="calculation-item">
+          <h4>محاسبه حجم بتن</h4>
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="concreteLength">طول (متر)</label>
+              <input type="number" id="concreteLength" step="0.1" min="0" value="10">
+            </div>
+            <div class="form-group">
+              <label for="concreteWidth">عرض (متر)</label>
+              <input type="number" id="concreteWidth" step="0.1" min="0" value="5">
+            </div>
+            <div class="form-group">
+              <label for="concreteHeight">ارتفاع (متر)</label>
+              <input type="number" id="concreteHeight" step="0.01" min="0" value="0.2">
+            </div>
+            <div class="form-group">
+              <label for="concreteResult">حجم بتن (مترمکعب)</label>
+              <input type="number" id="concreteResult" readonly value="10">
+            </div>
+          </div>
+          <button class="calc-btn" data-type="concrete">
+            <i class="fas fa-calculator"></i>
+            محاسبه
+          </button>
+        </div>
+        
+        <!-- Brick Calculation -->
+        <div class="calculation-item">
+          <h4>محاسبه تعداد آجر</h4>
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="wallLength">طول دیوار (متر)</label>
+              <input type="number" id="wallLength" step="0.1" min="0" value="10">
+            </div>
+            <div class="form-group">
+              <label for="wallHeight">ارتفاع دیوار (متر)</label>
+              <input type="number" id="wallHeight" step="0.1" min="0" value="3">
+            </div>
+            <div class="form-group">
+              <label for="brickType">نوع آجر</label>
+              <select id="brickType">
+                <option value="45">معمولی (45 عدد/متر)</option>
+                <option value="50">سوراخدار (50 عدد/متر)</option>
+                <option value="55">نازک (55 عدد/متر)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="brickResult">تعداد آجر</label>
+              <input type="number" id="brickResult" readonly value="1350">
+            </div>
+          </div>
+          <button class="calc-btn" data-type="brick">
+            <i class="fas fa-calculator"></i>
+            محاسبه
+          </button>
+        </div>
+        
+        <!-- Cement Calculation -->
+        <div class="calculation-item">
+          <h4>محاسبه سیمان</h4>
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="cementVolume">حجم بتن (مترمکعب)</label>
+              <input type="number" id="cementVolume" step="0.1" min="0" value="10">
+            </div>
+            <div class="form-group">
+              <label for="cementGrade">عیار سیمان (کیلوگرم/مترمکعب)</label>
+              <select id="cementGrade">
+                <option value="250">عیار 250</option>
+                <option value="300" selected>عیار 300</option>
+                <option value="350">عیار 350</option>
+                <option value="400">عیار 400</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cementResult">سیمان مورد نیاز (کیلوگرم)</label>
+              <input type="number" id="cementResult" readonly value="3000">
+            </div>
+            <div class="form-group">
+              <label for="cementBags">تعداد کیسه (50 کیلویی)</label>
+              <input type="number" id="cementBags" readonly value="60">
+            </div>
+          </div>
+          <button class="calc-btn" data-type="cement">
+            <i class="fas fa-calculator"></i>
+            محاسبه
+          </button>
+        </div>
+        
+        <!-- Rebar Calculation -->
+        <div class="calculation-item">
+          <h4>محاسبه میلگرد</h4>
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="rebarDiameter">قطر میلگرد (میلی‌متر)</label>
+              <select id="rebarDiameter">
+                <option value="10">10 میلی‌متر</option>
+                <option value="12">12 میلی‌متر</option>
+                <option value="14" selected>14 میلی‌متر</option>
+                <option value="16">16 میلی‌متر</option>
+                <option value="18">18 میلی‌متر</option>
+                <option value="20">20 میلی‌متر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rebarLength">طول مورد نیاز (متر)</label>
+              <input type="number" id="rebarLength" step="1" min="0" value="100">
+            </div>
+            <div class="form-group">
+              <label for="rebarCount">تعداد میلگرد</label>
+              <input type="number" id="rebarCount" step="1" min="0" value="50">
+            </div>
+            <div class="form-group">
+              <label for="rebarResult">وزن کل (کیلوگرم)</label>
+              <input type="number" id="rebarResult" readonly value="605">
+            </div>
+          </div>
+          <button class="calc-btn" data-type="rebar">
+            <i class="fas fa-calculator"></i>
+            محاسبه
+          </button>
+        </div>
+        
+        <!-- Total Calculation -->
+        <div class="calculation-summary">
+          <h4>خلاصه محاسبات</h4>
+          <div class="summary-items">
+            <div class="summary-item">
+              <span>حجم بتن:</span>
+              <span id="summaryConcrete">10 مترمکعب</span>
+            </div>
+            <div class="summary-item">
+              <span>تعداد آجر:</span>
+              <span id="summaryBrick">1,350 عدد</span>
+            </div>
+            <div class="summary-item">
+              <span>سیمان:</span>
+              <span id="summaryCement">3,000 کیلوگرم</span>
+            </div>
+            <div class="summary-item">
+              <span>میلگرد:</span>
+              <span id="summaryRebar">605 کیلوگرم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Chat Section -->
+  <section id="aiChatSection" class="content-section">
+    <div class="ai-chat-container">
+      <div class="ai-header">
+        <div class="ai-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div>
+          <div class="ai-title">دستیار هوشمند ساختمانی</div>
+          <div class="ai-subtitle">پاسخ به سوالات فنی و محاسباتی شما</div>
+        </div>
+      </div>
+      
+      <div class="chat-messages" id="chatMessages">
+        <div class="message ai">
+          سلام! من دستیار هوشمند سازنده‌پرو هستم. چطور می‌تونم کمک‌تون کنم؟
+        </div>
+      </div>
+      
+      <div class="ai-chat-input">
+        <input type="text" id="aiQuestion" placeholder="سوال خود را بپرسید (مثال: نحوه محاسبه حجم بتن؟)">
+        <button id="aiAskBtn">
+          <i class="fas fa-paper-plane"></i>
+          ارسال
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Section -->
+  <section id="adminSection" class="content-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">مدیریت کاربران</div>
+          <div class="card-subtitle">فقط برای ادمین - مشاهده و تغییر نقش کاربران</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" id="refreshAdminUsersBtn">
+            <i class="fas fa-rotate"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tools">
+        <button class="submit-btn" id="logoutAllSessionsBtn" type="button" style="margin-top:0;">
+          <i class="fas fa-shield-alt"></i>
+          خروج از همه دستگاه‌ها
+        </button>
+      </div>
+
+      <div class="admin-users-table-wrapper">
+        <table class="admin-users-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>نام</th>
+              <th>ایمیل</th>
+              <th>کد نیرو</th>
+              <th>کد سازنده/اتصال</th>
+              <th>نقش</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTableBody">
+            <tr>
+              <td colspan="7">در حال بارگذاری...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-builders-overview" id="adminBuildersOverview">
+        <h4>نمای کلی سازنده‌ها و نیروها</h4>
+        <div id="adminBuildersOverviewList">در حال بارگذاری...</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Notification Modal -->
+<div class="modal" id="notificationModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">اعلانات (<span id="notificationCountModal">۳</span>)</div>
+      <button class="modal-close" id="closeNotificationModal">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="notificationList">
+      <!-- Notifications will be added dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- Add Worker Modal -->
+<div class="modal" id="addWorkerModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">اضافه کردن نیروی جدید</div>
+      <button class="modal-close" id="closeAddWorkerModal">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <form id="modalNewWorkerForm">
+      <div class="form-group">
+        <label for="modalWorkerName">نام و نام خانوادگی</label>
+        <input type="text" id="modalWorkerName" required placeholder="مثال: علی محمدی">
+      </div>
+      <div class="form-group">
+        <label for="modalWorkerId">کد ملی/شناسه</label>
+        <input type="text" id="modalWorkerId" required placeholder="مثال: ۱۲۳۴۵۶۷۸۹۰">
+      </div>
+      <div class="form-group">
+        <label for="modalWorkerType">نوع نیرو</label>
+        <select id="modalWorkerType" required>
+          <option value="worker">کارگر ساده</option>
+          <option value="specialist">آرماتوربند</option>
+          <option value="supervisor">سرپرست کارگاه</option>
+          <option value="electrician">تاسیسات برق</option>
+          <option value="plumber">تاسیسات مکانیک</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="modalWorkerPhone">شماره تماس</label>
+        <input type="tel" id="modalWorkerPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+      </div>
+      <div class="form-group">
+        <label for="modalWorkerDescription">توضیحات</label>
+        <textarea id="modalWorkerDescription" placeholder="توضیحات درباره نیرو..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-plus"></i>
+        اضافه کردن نیرو
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</div>
+</body>
+</html>

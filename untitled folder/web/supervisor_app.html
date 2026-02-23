@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="اپلیکیشن سرپرست کارگاه ساختمانی - سازنده‌پرو">
+<meta name="theme-color" content="#06d6a0">
+<title>سرپرست کارگاه | اپلیکیشن سرپرستان</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+:root {
+  --primary: #06d6a0;
+  --primary-light: #4ade80;
+  --primary-dark: #05c38f;
+  --secondary: #3a86ff;
+  --danger: #ff4d6d;
+  --warning: #ffd166;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --light-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--light);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* ===== HEADER ===== */
+.supervisor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.supervisor-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.supervisor-avatar {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.supervisor-details h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.supervisor-details .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: var(--light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===== WORKFORCE MANAGEMENT ===== */
+.workforce-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.workforce-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.worker-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 480px) {
+  .worker-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.stat-card i {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.stat-card .number {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.stat-card .label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.attendance-table {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.attendance-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attendance-table th {
+  background: var(--primary);
+  color: white;
+  padding: 12px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.attendance-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.attendance-table tr:hover {
+  background: var(--light);
+}
+
+.status-present {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.status-absent {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.manage-workers-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.manage-workers-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== PROGRESS REPORT ===== */
+.progress-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.progress-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.progress-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.progress-card h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.progress-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.progress-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--light);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-report-btn {
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-report-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== MATERIAL REQUESTS ===== */
+.requests-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.requests-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.request-item {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.request-from {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.request-date {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.request-materials {
+  margin-bottom: 15px;
+}
+
+.material-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.material-row:last-child {
+  border-bottom: none;
+}
+
+.request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.request-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition;
+}
+
+.approve-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.approve-btn:hover {
+  background: var(--primary-dark);
+}
+
+.reject-btn {
+  background: var(--light);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.reject-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===== FINANCIAL REPORTS ===== */
+.financial-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.financial-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.financial-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.financial-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.financial-card .amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.financial-card .label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.financial-table {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.financial-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.financial-table th {
+  background: var(--primary);
+  color: white;
+  padding: 12px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.financial-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.financial-table tr:hover {
+  background: var(--light);
+}
+
+.view-details-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.view-details-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== SAFETY CHECKS ===== */
+.safety-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.safety-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.safety-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.safety-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.safety-info h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.safety-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.safety-checkbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary);
+}
+
+.safety-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status-failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.record-safety-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.record-safety-btn:hover {
+  background: var(--primary-dark);
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="supervisor-header">
+    <div class="supervisor-info">
+      <div class="supervisor-avatar">مح</div>
+      <div class="supervisor-details">
+        <h2>محمد حسینی</h2>
+        <span class="badge">سرپرست کارگاه</span>
+      </div>
+    </div>
+    <button class="back-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-arrow-left"></i>
+      بازگشت به پنل اصلی
+    </button>
+  </div>
+
+  <!-- Workforce Management -->
+  <section class="workforce-section">
+    <h3><i class="fas fa-users-cog"></i> مدیریت نیروها</h3>
+    
+    <div class="worker-stats">
+      <div class="stat-card">
+        <i class="fas fa-user-check"></i>
+        <div class="number" id="presentCount">۱۵</div>
+        <div class="label">حاضر امروز</div>
+      </div>
+      
+      <div class="stat-card">
+        <i class="fas fa-user-times"></i>
+        <div class="number" id="absentCount">۲</div>
+        <div class="label">غایب امروز</div>
+      </div>
+      
+      <div class="stat-card">
+        <i class="fas fa-users"></i>
+        <div class="number" id="totalWorkers">۱۷</div>
+        <div class="label">کل نیروها</div>
+      </div>
+    </div>
+    
+    <div class="attendance-table">
+      <table>
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>شغل</th>
+            <th>ورود</th>
+            <th>خروج</th>
+            <th>وضعیت</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTable">
+          <!-- Attendance data will be loaded here -->
+        </tbody>
+      </table>
+    </div>
+    
+    <button class="manage-workers-btn" id="manageWorkersBtn">
+      <i class="fas fa-edit"></i>
+      مدیریت نیروها
+    </button>
+  </section>
+
+  <!-- Progress Report -->
+  <section class="progress-section">
+    <h3><i class="fas fa-chart-bar"></i> گزارش پیشرفت</h3>
+    
+    <div class="progress-overview">
+      <div class="progress-card">
+        <h4>پیشرفت کلی</h4>
+        <div class="progress-value" id="overallProgress">۶۲٪</div>
+        <p>تا پایان فاز اول</p>
+      </div>
+      
+      <div class="progress-card">
+        <h4>روز کاری</h4>
+        <div class="progress-value">۷۸</div>
+        <p>از ۱۲۰ روز</p>
+      </div>
+    </div>
+    
+    <form class="report-form" id="progressReportForm">
+      <div class="form-group">
+        <label for="reportDate">تاریخ گزارش</label>
+        <input type="date" id="reportDate" value="2024-07-05">
+      </div>
+      
+      <div class="form-group">
+        <label for="workCompleted">کارهای انجام شده</label>
+        <textarea id="workCompleted" placeholder="کارهای انجام شده امروز را شرح دهید..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="challenges">چالش‌ها و مشکلات</label>
+        <textarea id="challenges" placeholder="چالش‌های امروز را شرح دهید..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="tomorrowPlan">برنامه فردا</label>
+        <textarea id="tomorrowPlan" placeholder="برنامه کاری روز آینده..."></textarea>
+      </div>
+      
+      <button type="submit" class="submit-report-btn">
+        <i class="fas fa-paper-plane"></i>
+        ارسال گزارش روزانه
+      </button>
+    </form>
+  </section>
+
+  <!-- Material Requests -->
+  <section class="requests-section">
+    <h3><i class="fas fa-clipboard-list"></i> درخواست‌های مصالح</h3>
+    
+    <div class="requests-list">
+      <div class="request-item">
+        <div class="request-header">
+          <span class="request-from">حسن احمدی (برقکار)</span>
+          <span class="request-date">امروز ۰۹:۳۰</span>
+        </div>
+        
+        <div class="request-materials">
+          <div class="material-row">
+            <span>سیم مسی ۲.۵</span>
+            <span>۱۰ حلقه</span>
+          </div>
+          <div class="material-row">
+            <span>لوله برق PVC</span>
+            <span>۵۰ متر</span>
+          </div>
+        </div>
+        
+        <div class="request-actions">
+          <button class="request-btn approve-btn" data-request="1">تأیید</button>
+          <button class="request-btn reject-btn" data-request="1">رد</button>
+        </div>
+      </div>
+      
+      <div class="request-item">
+        <div class="request-header">
+          <span class="request-from">رضا کریمی (کارگر)</span>
+          <span class="request-date">دیروز ۱۴:۲۰</span>
+        </div>
+        
+        <div class="request-materials">
+          <div class="material-row">
+            <span>کلاه ایمنی</span>
+            <span>۳ عدد</span>
+          </div>
+          <div class="material-row">
+            <span>دستکش کار</span>
+            <span>۵ جفت</span>
+          </div>
+        </div>
+        
+        <div class="request-actions">
+          <button class="request-btn approve-btn" data-request="2">تأیید</button>
+          <button class="request-btn reject-btn" data-request="2">رد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Reports -->
+  <section class="financial-section">
+    <h3><i class="fas fa-file-invoice-dollar"></i> گزارشات مالی</h3>
+    
+    <div class="financial-stats">
+      <div class="financial-card">
+        <div class="amount">۱۸۵ م</div>
+        <div class="label">هزینه این ماه</div>
+      </div>
+      
+      <div class="financial-card">
+        <div class="amount">۱,۲۴۰ م</div>
+        <div class="label">هزینه کل</div>
+      </div>
+      
+      <div class="financial-card">
+        <div class="amount">۴۵ م</div>
+        <div class="label">حقوق این ماه</div>
+      </div>
+      
+      <div class="financial-card">
+        <div class="amount">۳۶۰ م</div>
+        <div class="label">حقوق کل</div>
+      </div>
+    </div>
+    
+    <div class="financial-table">
+      <table>
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>عنوان</th>
+            <th>مبلغ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>۱</td>
+            <td>خرید میلگرد</td>
+            <td>۴۵ م</td>
+          </tr>
+          <tr>
+            <td>۲</td>
+            <td>حقوق کارگران</td>
+            <td>۳۸ م</td>
+          </tr>
+          <tr>
+            <td>۳</td>
+            <td>خرید سیمان</td>
+            <td>۲۸ م</td>
+          </tr>
+          <tr>
+            <td>۴</td>
+            <td>تجهیزات</td>
+            <td>۱۸ م</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <button class="view-details-btn" id="viewFinancialDetails">
+      <i class="fas fa-chart-pie"></i>
+      مشاهده جزئیات مالی
+    </button>
+  </section>
+
+  <!-- Safety Checks -->
+  <section class="safety-section">
+    <h3><i class="fas fa-shield-alt"></i> بازرسی ایمنی</h3>
+    
+    <div class="safety-checklist">
+      <div class="safety-item">
+        <div class="safety-info">
+          <h4>کلاه ایمنی</h4>
+          <p>بررسی استفاده صحیح توسط همه نیروها</p>
+        </div>
+        <div class="safety-status status-ok">تأیید شده</div>
+      </div>
+      
+      <div class="safety-item">
+        <div class="safety-info">
+          <h4>کفش ایمنی</h4>
+          <p>بررسی وضعیت کفش‌های ایمنی</p>
+        </div>
+        <div class="safety-status status-pending">در انتظار</div>
+      </div>
+      
+      <div class="safety-item">
+        <div class="safety-info">
+          <h4>داربست‌ها</h4>
+          <p>بررسی استحکام و ایمنی داربست</p>
+        </div>
+        <div class="safety-status status-failed">نیاز به تعمیر</div>
+      </div>
+      
+      <div class="safety-item">
+        <div class="safety-info">
+          <h4>تجهیزات برقی</h4>
+          <p>بررسی سیم‌ها و پریزها</p>
+        </div>
+        <input type="checkbox" class="safety-checkbox" id="safety4">
+      </div>
+    </div>
+    
+    <button class="record-safety-btn" id="recordSafetyBtn">
+      <i class="fas fa-clipboard-check"></i>
+      ثبت بازرسی ایمنی
+    </button>
+  </section>
+</div>
+
+<script>
+// Supervisor App JavaScript
+
+// Set today's date
+document.getElementById('reportDate').valueAsDate = new Date();
+
+// Sample attendance data
+const attendanceData = [
+  { name: 'رضا کریمی', role: 'کارگر', checkin: '۰۷:۱۵', checkout: '۱۶:۳۰', status: 'present' },
+  { name: 'علی رضایی', role: 'کارگر', checkin: '۰۷:۲۰', checkout: '۱۶:۴۵', status: 'present' },
+  { name: 'حسن احمدی', role: 'برقکار', checkin: '۰۸:۰۰', checkout: '۱۷:۰۰', status: 'present' },
+  { name: 'حسین محمدی', role: 'کارگر', checkin: '-', checkout: '-', status: 'absent' },
+  { name: 'مجید جعفری', role: 'نقاش', checkin: '۰۷:۴۵', checkout: '۱۶:۱۵', status: 'present' }
+];
+
+// Load attendance data
+function loadAttendanceData() {
+  const tableBody = document.getElementById('attendanceTable');
+  tableBody.innerHTML = '';
+  
+  let presentCount = 0;
+  let absentCount = 0;
+  
+  attendanceData.forEach((worker, index) => {
+    const row = document.createElement('tr');
+    
+    const statusClass = worker.status === 'present' ? 'status-present' : 'status-absent';
+    const statusText = worker.status === 'present' ? 'حاضر' : 'غایب';
+    
+    if (worker.status === 'present') presentCount++;
+    else absentCount++;
+    
+    row.innerHTML = `
+      <td>${worker.name}</td>
+      <td>${worker.role}</td>
+      <td>${worker.checkin}</td>
+      <td>${worker.checkout}</td>
+      <td class="${statusClass}">${statusText}</td>
+    `;
+    
+    tableBody.appendChild(row);
+  });
+  
+  // Update counters
+  document.getElementById('presentCount').textContent = presentCount;
+  document.getElementById('absentCount').textContent = absentCount;
+  document.getElementById('totalWorkers').textContent = attendanceData.length;
+}
+
+// Manage workers button
+document.getElementById('manageWorkersBtn').addEventListener('click', function() {
+  alert('در این بخش می‌توانید:\n۱. نیروهای جدید اضافه کنید\n۲. وضعیت نیروها را تغییر دهید\n۳. اطلاعات تماس را به‌روز کنید\n\n(در نسخه واقعی، فرم مدیریت نمایش داده می‌شود)');
+});
+
+// Handle material requests
+document.querySelectorAll('.request-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const requestId = this.dataset.request;
+    const action = this.classList.contains('approve-btn') ? 'تأیید' : 'رد';
+    
+    const requestItem = this.closest('.request-item');
+    const requester = requestItem.querySelector('.request-from').textContent;
+    
+    if (confirm(`آیا مطمئن هستید که می‌خواهید درخواست ${requester} را ${action} کنید؟`)) {
+      requestItem.style.opacity = '0.5';
+      requestItem.style.pointerEvents = 'none';
+      
+      // Update button text
+      const buttons = requestItem.querySelectorAll('.request-btn');
+      buttons.forEach(b => {
+        if (b === this) {
+          b.innerHTML = action === 'تأیید' ? '✓ تأیید شد' : '✗ رد شد';
+          b.disabled = true;
+        } else {
+          b.style.display = 'none';
+        }
+      });
+      
+      // Save action
+      const actions = JSON.parse(localStorage.getItem('materialActions')) || [];
+      actions.push({
+        requestId,
+        action,
+        date: new Date().toLocaleDateString('fa-IR'),
+        timestamp: new Date().toISOString()
+      });
+      localStorage.setItem('materialActions', JSON.stringify(actions));
+      
+      alert(`درخواست ${action} شد.`);
+    }
+  });
+});
+
+// Submit progress report
+document.getElementById('progressReportForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const date = document.getElementById('reportDate').value;
+  const workCompleted = document.getElementById('workCompleted').value;
+  const challenges = document.getElementById('challenges').value;
+  const tomorrowPlan = document.getElementById('tomorrowPlan').value;
+  
+  const report = {
+    date,
+    workCompleted,
+    challenges,
+    tomorrowPlan,
+    timestamp: new Date().toISOString()
+  };
+  
+  // Save to localStorage
+  const reports = JSON.parse(localStorage.getItem('supervisorReports')) || [];
+  reports.push(report);
+  localStorage.setItem('supervisorReports', JSON.stringify(reports));
+  
+  // Clear form
+  document.getElementById('workCompleted').value = '';
+  document.getElementById('challenges').value = '';
+  document.getElementById('tomorrowPlan').value = '';
+  
+  alert('گزارش روزانه با موفقیت ارسال شد.');
+  
+  // Simulate sending to main app
+  console.log('Supervisor report sent to main app:', report);
+});
+
+// View financial details
+document.getElementById('viewFinancialDetails').addEventListener('click', function() {
+  alert('جزئیات کامل گزارش مالی:\n\n' +
+        'هزینه مصالح: ۱۲۵ میلیون تومان\n' +
+        'حقوق نیروها: ۴۵ میلیون تومان\n' +
+        'تجهیزات: ۲۳ میلیون تومان\n' +
+        'سایر هزینه‌ها: ۱۲ میلیون تومان\n\n' +
+        'مجموع: ۲۰۵ میلیون تومان');
+});
+
+// Record safety inspection
+document.getElementById('recordSafetyBtn').addEventListener('click', function() {
+  const safetyChecks = [];
+  
+  document.querySelectorAll('.safety-item').forEach(item => {
+    const title = item.querySelector('h4').textContent;
+    const checkbox = item.querySelector('.safety-checkbox');
+    const statusBadge = item.querySelector('.safety-status');
+    
+    let status;
+    if (checkbox) {
+      status = checkbox.checked ? 'checked' : 'unchecked';
+    } else if (statusBadge) {
+      status = statusBadge.textContent;
+    }
+    
+    safetyChecks.push({ title, status });
+  });
+  
+  const inspection = {
+    date: new Date().toLocaleDateString('fa-IR'),
+    checks: safetyChecks,
+    inspector: 'محمد حسینی',
+    timestamp: new Date().toISOString()
+  };
+  
+  // Save to localStorage
+  localStorage.setItem('safetyInspection', JSON.stringify(inspection));
+  
+  alert('بازرسی ایمنی با موفقیت ثبت شد.');
+  
+  // Simulate sending to main app
+  console.log('Safety inspection sent to main app:', inspection);
+});
+
+// Safety checkbox handling
+document.querySelectorAll('.safety-checkbox').forEach(checkbox => {
+  checkbox.addEventListener('change', function() {
+    const safetyItem = this.closest('.safety-item');
+    
+    if (this.checked) {
+      // Remove status badge if exists
+      const statusBadge = safetyItem.querySelector('.safety-status');
+      if (statusBadge) {
+        statusBadge.remove();
+      }
+      
+      // Add checked status
+      const newStatus = document.createElement('div');
+      newStatus.className = 'safety-status status-ok';
+      newStatus.textContent = 'تأیید شد';
+      safetyItem.appendChild(newStatus);
+    }
+  });
+});
+
+// Initialize on page load
+window.addEventListener('load', function() {
+  loadAttendanceData();
+  
+  // Set today's date in report form
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('reportDate').value = today;
+  
+  // Load saved progress
+  const savedProgress = localStorage.getItem('projectProgress');
+  if (savedProgress) {
+    document.getElementById('overallProgress').textContent = `${savedProgress}٪`;
+  }
+});
+</script>
+</body>
+</html>

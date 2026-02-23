@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="اپلیکیشن کارگر ساختمانی - سازنده‌پرو">
+<meta name="theme-color" content="#3a86ff">
+<title>کارگر ساختمانی | اپلیکیشن کارگران</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+:root {
+  --primary: #3a86ff;
+  --primary-light: #5b9dff;
+  --primary-dark: #2a75ff;
+  --secondary: #ff9e00;
+  --success: #38b000;
+  --danger: #ff4d6d;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --light-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--light);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* ===== HEADER ===== */
+.worker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.worker-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.worker-avatar {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.worker-details h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.worker-details .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: var(--light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===== TASKS SECTION ===== */
+.today-tasks {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.today-tasks h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.task-item:hover {
+  border-color: var(--primary);
+  transform: translateX(5px);
+}
+
+.task-info h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.task-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-checkbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--success);
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.status-inprogress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* ===== ATTENDANCE ===== */
+.attendance-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.attendance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.attendance-header h3 {
+  font-size: 18px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attendance-time {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.attendance-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.attendance-btn {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.checkin-btn {
+  background: var(--success);
+  color: white;
+}
+
+.checkin-btn:hover {
+  background: #2da000;
+}
+
+.checkout-btn {
+  background: var(--danger);
+  color: white;
+}
+
+.checkout-btn:hover {
+  background: #ff0036;
+}
+
+.attendance-history {
+  margin-top: 20px;
+}
+
+.attendance-history h4 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.attendance-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--light);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+
+.day-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-date {
+  font-weight: 600;
+}
+
+.day-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.status-present {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-absent {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ===== WAGE INFO ===== */
+.wage-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.wage-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wage-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.wage-card {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.wage-card h4 {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.wage-card .amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.wage-details {
+  margin-top: 20px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+/* ===== DAILY REPORT ===== */
+.daily-report-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.daily-report-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--light);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group select {
+  min-height: auto;
+}
+
+.submit-report-btn {
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-report-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== MESSAGES ===== */
+.messages-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.messages-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message-item {
+  padding: 15px;
+  background: var(--light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.message-item:hover {
+  border-color: var(--primary);
+  transform: translateX(5px);
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.message-sender {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.message-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.message-content {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ===== NOTIFICATION BADGE ===== */
+.notification-badge {
+  position: relative;
+}
+
+.notification-badge::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--danger);
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px 12px;
+  }
+  
+  .worker-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .back-btn {
+    align-self: stretch;
+    text-align: center;
+  }
+  
+  .wage-summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .attendance-buttons {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="worker-header">
+    <div class="worker-info">
+      <div class="worker-avatar">رک</div>
+      <div class="worker-details">
+        <h2>رضا کریمی</h2>
+        <span class="badge">کارگر ساختمانی</span>
+      </div>
+    </div>
+    <button class="back-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-arrow-left"></i>
+      بازگشت به پنل اصلی
+    </button>
+  </div>
+
+  <!-- Today's Tasks -->
+  <section class="today-tasks">
+    <h3><i class="fas fa-tasks"></i> وظایف امروز</h3>
+    <div class="task-list">
+      <div class="task-item">
+        <div class="task-info">
+          <h4>بتن ریزی سقف طبقه دوم</h4>
+          <p>زمان: ۸:۰۰ تا ۱۲:۰۰ - منطقه: A</p>
+        </div>
+        <div class="task-actions">
+          <span class="status-badge status-inprogress">در حال انجام</span>
+          <input type="checkbox" class="task-checkbox" id="task1">
+        </div>
+      </div>
+      <div class="task-item">
+        <div class="task-info">
+          <h4>حمل مصالح به طبقه سوم</h4>
+          <p>زمان: ۱۳:۰۰ تا ۱۶:۰۰</p>
+        </div>
+        <div class="task-actions">
+          <span class="status-badge status-pending">در انتظار</span>
+          <input type="checkbox" class="task-checkbox" id="task2">
+        </div>
+      </div>
+      <div class="task-item">
+        <div class="task-info">
+          <h4>تمیزکاری کارگاه</h4>
+          <p>زمان: ۱۶:۰۰ تا ۱۷:۰۰</p>
+        </div>
+        <div class="task-actions">
+          <span class="status-badge status-completed">انجام شده</span>
+          <input type="checkbox" class="task-checkbox" id="task3" checked>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attendance -->
+  <section class="attendance-section">
+    <div class="attendance-header">
+      <h3><i class="fas fa-clock"></i> حضور و غیاب</h3>
+      <div class="attendance-time" id="currentTime">امروز: سه‌شنبه ۱۴۰۳/۰۴/۱۵ - ۰۸:۴۵</div>
+    </div>
+    
+    <div class="attendance-buttons">
+      <button class="attendance-btn checkin-btn" id="checkinBtn">
+        <i class="fas fa-sign-in-alt"></i>
+        ثبت ورود
+      </button>
+      <button class="attendance-btn checkout-btn" id="checkoutBtn" disabled>
+        <i class="fas fa-sign-out-alt"></i>
+        ثبت خروج
+      </button>
+    </div>
+    
+    <div class="attendance-history">
+      <h4>تاریخچه حضور</h4>
+      <div class="attendance-day">
+        <div class="day-info">
+          <span class="day-date">دیروز (۱۴۰۳/۰۴/۱۴)</span>
+        </div>
+        <span class="day-status status-present">حاضر: ۸ ساعت</span>
+      </div>
+      <div class="attendance-day">
+        <div class="day-info">
+          <span class="day-date">پری‌دیروز (۱۴۰۳/۰۴/۱۳)</span>
+        </div>
+        <span class="day-status status-absent">غایب</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wage Information -->
+  <section class="wage-section">
+    <h3><i class="fas fa-money-bill-wave"></i> اطلاعات حقوق</h3>
+    
+    <div class="wage-summary">
+      <div class="wage-card">
+        <h4>حقوق ماه جاری</h4>
+        <div class="amount">۱۲,۵۰۰,۰۰۰</div>
+        <small>تومان</small>
+      </div>
+      <div class="wage-card">
+        <h4>ساعات کارکرد</h4>
+        <div class="amount">۱۶۸</div>
+        <small>ساعت</small>
+      </div>
+    </div>
+    
+    <div class="wage-details">
+      <div class="detail-item">
+        <span>حقوق پایه:</span>
+        <span>۱۰,۰۰۰,۰۰۰ تومان</span>
+      </div>
+      <div class="detail-item">
+        <span>اضافه کار:</span>
+        <span>۲,۵۰۰,۰۰۰ تومان</span>
+      </div>
+      <div class="detail-item">
+        <span>پاداش:</span>
+        <span>۵۰۰,۰۰۰ تومان</span>
+      </div>
+      <div class="detail-item">
+        <span>کسورات:</span>
+        <span>۵۰۰,۰۰۰ تومان</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Report -->
+  <section class="daily-report-section">
+    <h3><i class="fas fa-clipboard-check"></i> گزارش روزانه</h3>
+    
+    <form class="report-form" id="dailyReportForm">
+      <div class="form-group">
+        <label for="workHours">ساعات کار امروز</label>
+        <select id="workHours">
+          <option value="8">۸ ساعت</option>
+          <option value="9">۹ ساعت</option>
+          <option value="10">۱۰ ساعت</option>
+          <option value="11">۱۱ ساعت</option>
+          <option value="12">۱۲ ساعت</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="workDescription">شرح کارهای انجام شده</label>
+        <textarea id="workDescription" placeholder="کارهایی که امروز انجام دادید را بنویسید..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="issues">مشکلات و موانع</label>
+        <textarea id="issues" placeholder="اگر مشکلی داشتید اینجا بنویسید..."></textarea>
+      </div>
+      
+      <button type="submit" class="submit-report-btn">
+        <i class="fas fa-paper-plane"></i>
+        ارسال گزارش
+      </button>
+    </form>
+  </section>
+
+  <!-- Messages -->
+  <section class="messages-section">
+    <h3><i class="fas fa-comments"></i> پیام‌ها</h3>
+    
+    <div class="messages-list">
+      <div class="message-item notification-badge">
+        <div class="message-header">
+          <span class="message-sender">سرپرست کارگاه</span>
+          <span class="message-time">امروز ۰۸:۳۰</span>
+        </div>
+        <div class="message-content">
+          فردا کار بتن ریزی داریم. لطفاً ساعت ۷ صبح در کارگاه حاضر باشید.
+        </div>
+      </div>
+      
+      <div class="message-item">
+        <div class="message-header">
+          <span class="message-sender">مدیریت</span>
+          <span class="message-time">دیروز ۱۴:۲۰</span>
+        </div>
+        <div class="message-content">
+          حقوق ماه گذشته واریز شد. لطفاً حساب خود را چک کنید.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// Worker App JavaScript
+
+// Current time update
+function updateCurrentTime() {
+  const now = new Date();
+  const options = { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'numeric', 
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  };
+  const persianDate = now.toLocaleDateString('fa-IR', options);
+  document.getElementById('currentTime').textContent = persianDate;
+}
+
+// Update time every minute
+setInterval(updateCurrentTime, 60000);
+updateCurrentTime();
+
+// Attendance system
+let isCheckedIn = false;
+
+document.getElementById('checkinBtn').addEventListener('click', function() {
+  if (!isCheckedIn) {
+    isCheckedIn = true;
+    this.innerHTML = '<i class="fas fa-check"></i> ورود ثبت شد';
+    this.style.background = '#38b000';
+    this.disabled = true;
+    
+    document.getElementById('checkoutBtn').disabled = false;
+    
+    // Save to localStorage
+    const attendanceData = {
+      checkinTime: new Date().toISOString(),
+      date: new Date().toLocaleDateString('fa-IR')
+    };
+    localStorage.setItem('attendance', JSON.stringify(attendanceData));
+    
+    alert('ورود شما با موفقیت ثبت شد. ساعت: ' + new Date().toLocaleTimeString('fa-IR'));
+  }
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', function() {
+  if (isCheckedIn) {
+    isCheckedIn = false;
+    this.innerHTML = '<i class="fas fa-check"></i> خروج ثبت شد';
+    this.style.background = '#38b000';
+    this.disabled = true;
+    
+    document.getElementById('checkinBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> ثبت ورود';
+    document.getElementById('checkinBtn').style.background = '';
+    document.getElementById('checkinBtn').disabled = false;
+    
+    // Update attendance data
+    const attendanceData = JSON.parse(localStorage.getItem('attendance')) || {};
+    attendanceData.checkoutTime = new Date().toISOString();
+    localStorage.setItem('attendance', JSON.stringify(attendanceData));
+    
+    alert('خروج شما با موفقیت ثبت شد. ساعت: ' + new Date().toLocaleTimeString('fa-IR'));
+  }
+});
+
+// Task completion
+document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+  checkbox.addEventListener('change', function() {
+    const taskItem = this.closest('.task-item');
+    const statusBadge = taskItem.querySelector('.status-badge');
+    
+    if (this.checked) {
+      statusBadge.textContent = 'انجام شده';
+      statusBadge.className = 'status-badge status-completed';
+    } else {
+      statusBadge.textContent = 'در انتظار';
+      statusBadge.className = 'status-badge status-pending';
+    }
+    
+    // Save task status
+    const taskId = this.id;
+    const taskStatus = this.checked ? 'completed' : 'pending';
+    localStorage.setItem(taskId, taskStatus);
+  });
+});
+
+// Daily report submission
+document.getElementById('dailyReportForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const workHours = document.getElementById('workHours').value;
+  const workDescription = document.getElementById('workDescription').value;
+  const issues = document.getElementById('issues').value;
+  
+  const report = {
+    date: new Date().toLocaleDateString('fa-IR'),
+    workHours,
+    workDescription,
+    issues,
+    timestamp: new Date().toISOString()
+  };
+  
+  // Save report to localStorage
+  const reports = JSON.parse(localStorage.getItem('workerReports')) || [];
+  reports.push(report);
+  localStorage.setItem('workerReports', JSON.stringify(reports));
+  
+  // Clear form
+  document.getElementById('workDescription').value = '';
+  document.getElementById('issues').value = '';
+  
+  alert('گزارش روزانه شما با موفقیت ثبت شد.');
+  
+  // Simulate sending to main app (in real app, this would be an API call)
+  console.log('Report sent to main app:', report);
+});
+
+// Load saved data on page load
+window.addEventListener('load', function() {
+  // Load task statuses
+  document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+    const savedStatus = localStorage.getItem(checkbox.id);
+    if (savedStatus === 'completed') {
+      checkbox.checked = true;
+      checkbox.dispatchEvent(new Event('change'));
+    }
+  });
+  
+  // Check if already checked in today
+  const today = new Date().toLocaleDateString('fa-IR');
+  const attendanceData = JSON.parse(localStorage.getItem('attendance'));
+  
+  if (attendanceData && attendanceData.date === today && attendanceData.checkinTime && !attendanceData.checkoutTime) {
+    // Auto check-in if was checked in earlier
+    isCheckedIn = true;
+    document.getElementById('checkinBtn').innerHTML = '<i class="fas fa-check"></i> ورود ثبت شد';
+    document.getElementById('checkinBtn').style.background = '#38b000';
+    document.getElementById('checkinBtn').disabled = true;
+    document.getElementById('checkoutBtn').disabled = false;
+  }
+});
+</script>
+</body>
+</html>
